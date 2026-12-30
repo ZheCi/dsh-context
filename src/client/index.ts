@@ -9,6 +9,7 @@ import {makeContextView} from './components/contextView'
 import {makeFleetView} from './components/fleetView'
 import {makeOverviewPanel} from './components/overviewPanel'
 import {makePluginConfigCard} from './components/settingsCard'
+import {makeTodayUsagePill} from './components/todayUsage'
 import {registerCostRefresh, resetCostRefresh} from './costRefresh'
 import {watchDesktopFiles} from './dshFaces'
 import {watchFleetTab} from './fleetTab'
@@ -30,6 +31,7 @@ import {resetVersionSource} from './versionSource'
 import {makeViewKit} from './viewkit'
 import './styles/tailwind.css'
 import './styles/base.css'
+import './styles/todayUsage.css'
 import './styles/stats.css'
 import './styles/jump.css'
 import './styles/settings.css'
@@ -152,6 +154,9 @@ function apply(ctx: ClientCtx): void {
       props => h(ContextModal, props),
     ),
   )
+
+  const TodayUsagePill = makeTodayUsagePill(kit, ctx)
+  ctx.slots.inject('conversation.composer.dock', () => ctx.slots.register({name: 'conversation.composer.dock', id: 'today-usage', order: 2, locale: NS}, () => h(TodayUsagePill)))
 
   const OverviewPanel = makeOverviewPanel(ctx, kit, settings)
   ctx.effect(() => watchInsightPage(ctx, settings, props => h(OverviewPanel, props as unknown as Parameters<typeof OverviewPanel>[0]), t, NS), 'dsh-context: insight page')

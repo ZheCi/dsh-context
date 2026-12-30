@@ -1,0 +1,14 @@
+.lc-today { display: inline-flex; min-width: 0; max-width: 100%; }
+.lc-today-trigger { display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; max-width: 100%; padding: 1px 8px; border: none; border-radius: var(--dsw-radius-sm, 6px); background: transparent; color: var(--dsw-alias-label-tertiary); font: inherit; font-size: calc(var(--dsh-content-font-size-secondary, 13px) - 1px); font-variant-numeric: tabular-nums; line-height: calc(20px + var(--dsh-content-font-delta-secondary, 0px)); white-space: nowrap; cursor: pointer; }
+.lc-today-trigger:hover, .lc-today-trigger[aria-expanded='true'] { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-secondary); }
+.lc-today-trigger svg { width: 14px; height: 14px; flex: none; }
+.lc-today-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.lc-today-panel { position: fixed; z-index: 1100; box-sizing: border-box; width: max-content; min-width: min(240px, calc(100vw - 16px)); max-width: min(320px, calc(100vw - 16px)); padding: 12px 14px; border: 0; border-radius: var(--dsw-radius-lg, 12px); background: var(--dsw-specific-menu, var(--dsw-alias-bg-layer-2)); backdrop-filter: var(--dsw-menu-backdrop-filter, none); box-shadow: var(--dsw-elevation-prominent, var(--dsw-shadow-lv3, 0 2px 8px rgba(0, 0, 0, 0.18))); color: var(--dsw-alias-label-secondary); font-size: 12px; line-height: 18px; cursor: default; }
+.lc-today-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 8px; color: var(--dsw-alias-label-primary); font-weight: 500; }
+.lc-today-title { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.lc-today-title svg { width: 14px; height: 14px; flex: none; }
+.lc-today-total { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lc-today-rule { margin-bottom: 10px; border-top: 0.5px solid var(--dsw-alias-border-l2); }
+.lc-today-rows { display: grid; grid-template-columns: minmax(76px, auto) minmax(0, 1fr); gap: 6px 16px; margin: 0; color: var(--dsw-alias-label-tertiary); }
+.lc-today-rows dt, .lc-today-rows dd { min-width: 0; margin: 0; }
+.lc-today-rows dd { color: var(--dsw-alias-label-secondary); font-variant-numeric: tabular-nums; text-align: right; }

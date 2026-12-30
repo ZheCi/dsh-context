@@ -182,10 +182,10 @@ describe('bundle', () => {
       assert.ok('src/client/styles/tailwind.css' in stylesheets, 'tailwind entry sheet is published')
     })
 
-    test('registrations: bilingual dictionaries, seven slots, the /context trigger source', () => {
+    test('registrations: bilingual dictionaries, eight slots, the /context trigger source', () => {
       const dicts = state.dicts.get('dsh-context')
       assert.ok(dicts !== undefined && Object.keys(dicts.zh).length > 0 && Object.keys(dicts.en).length > 0, 'bilingual dictionaries registered')
-      assert.equal(state.slots.length, 7, 'view tabs + assistant action + Session panel section + input overlay + insight page and sidebar entry slots')
+      assert.equal(state.slots.length, 8, 'view tabs + assistant action + Session panel section + input overlay + composer dock + insight page and sidebar entry slots')
       assert.equal(state.slots[0]?.[0], 'conversation.view')
       assert.equal(state.slots[0]?.[1].order, 20)
       assert.equal(state.slots[0]?.[1].label?.(), '上下文', 'tab label localized')
@@ -202,11 +202,14 @@ describe('bundle', () => {
       const overlayInject = state.slots[4]?.[1].inject
       const overlayHooks = overlayInject?.('s1') as {hooks: {contextModal: {getSnapshot: unknown}}} | undefined
       assert.equal(typeof overlayHooks?.hooks.contextModal.getSnapshot, 'function', 'overlay hooks carry the modal store')
-      assert.equal(state.slots[5]?.[0], 'main', "the insight page rides the layout's keyed main seat")
-      assert.equal(state.slots[5]?.[1].key, 'dsh-context', 'the page panel key is the plugin id')
-      assert.equal(state.slots[6]?.[0], 'sidebar.panellist', 'the insight entry rides the sidebar panel list')
-      assert.equal(state.slots[6]?.[1].id, 'dsh-context', 'the entry id addresses the main panel')
-      assert.equal(state.slots[6]?.[1].label?.(), '上下文洞察', 'the entry label localized')
+      assert.equal(state.slots[5]?.[0], 'conversation.composer.dock')
+      assert.equal(state.slots[5]?.[1].id, 'today-usage', 'the today usage pill rides its own dock id')
+      assert.equal(state.slots[5]?.[1].order, 2, 'the pill follows the built-in activity and usage pills')
+      assert.equal(state.slots[6]?.[0], 'main', "the insight page rides the layout's keyed main seat")
+      assert.equal(state.slots[6]?.[1].key, 'dsh-context', 'the page panel key is the plugin id')
+      assert.equal(state.slots[7]?.[0], 'sidebar.panellist', 'the insight entry rides the sidebar panel list')
+      assert.equal(state.slots[7]?.[1].id, 'dsh-context', 'the entry id addresses the main panel')
+      assert.equal(state.slots[7]?.[1].label?.(), '上下文洞察', 'the entry label localized')
       assert.equal(state.sources.length, 1, '/context trigger source registered')
       assert.equal(state.sources[0]?.trigger, '/', 'trigger is the slash')
     })

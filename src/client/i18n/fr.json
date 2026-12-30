@@ -954,5 +954,7 @@
   "tool.viewSwitchTip": "Basculer entre outils API de niveau supérieur et définitions d’outils SDK internes",
   "browser.ptcCode": "Code",
   "browser.ptcCodeViewTip": "Basculer entre les outils internes exécutés par ce programme et son code",
-  "browser.ptcInnerPending": "Les résultats internes ne sont pas encore disponibles (réessayer pour actualiser)"
+  "browser.ptcInnerPending": "Les résultats internes ne sont pas encore disponibles (réessayer pour actualiser)",
+  "composer.todayUsage": "Aujourd’hui {tokens} tok",
+    "composer.todayTitle": "Utilisation des tokens aujourd’hui"
 }

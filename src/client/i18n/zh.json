@@ -954,5 +954,7 @@
   "tool.viewSwitchTip": "切换查看顶层 API 工具或内层 SDK 工具",
   "browser.ptcCode": "程序代码",
   "browser.ptcCodeViewTip": "切换查看这次程序实际执行的内层工具或它编写的程序代码",
-  "browser.ptcInnerPending": "内层执行结果尚未就绪，可稍后重试刷新"
+  "browser.ptcInnerPending": "内层执行结果尚未就绪，可稍后重试刷新",
+  "composer.todayUsage": "今天 {tokens} tok",
+    "composer.todayTitle": "今日 Token 用量"
 }

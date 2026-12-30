@@ -954,5 +954,7 @@
   "tool.viewSwitchTip": "上位 API ツールと内部 SDK ツールの表示を切り替え",
   "browser.ptcCode": "コード",
   "browser.ptcCodeViewTip": "このプログラムの内部ツール実行とコードを切り替え",
-  "browser.ptcInnerPending": "内部ツールの実行結果はまだありません（再試行で更新）"
+  "browser.ptcInnerPending": "内部ツールの実行結果はまだありません（再試行で更新）",
+  "composer.todayUsage": "今日 {tokens} tok",
+    "composer.todayTitle": "今日の Token 使用量"
 }

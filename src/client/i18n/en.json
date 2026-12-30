@@ -954,5 +954,7 @@
   "tool.viewSwitchTip": "Switch between top-level API tools and inner SDK tool definitions",
   "browser.ptcCode": "Code",
   "browser.ptcCodeViewTip": "Switch between the inner tool calls this program ran and the code it ran",
-  "browser.ptcInnerPending": "Inner execution results are not available yet — retry to refresh"
+  "browser.ptcInnerPending": "Inner execution results are not available yet — retry to refresh",
+  "composer.todayUsage": "Today {tokens} tok",
+    "composer.todayTitle": "Today's token usage"
 }

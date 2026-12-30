@@ -637,3 +637,20 @@ describe('client entry: cost refresh retries', () => {
     }
   })
 })
+
+describe('client entry: composer dock', () => {
+  test('registers the today usage pill after the built-in usage pill', () => {
+    const ctx = new TestClientCtx()
+    applyTo(ctx)
+    const entries = ctx.slots.of('conversation.composer.dock')
+    assert.equal(entries.length, 1)
+    const {registration, component} = entries[0]
+    assert.equal(registration.name, 'conversation.composer.dock')
+    assert.equal(registration.id, 'today-usage')
+    assert.equal(registration.order, 2)
+    assert.equal(registration.locale, 'dsh-context')
+    const el = component({sessionId: 's1'}) as ReactElement
+    assert.equal((el.type as {name: string}).name, 'TodayUsagePill')
+    ctx.dispose()
+  })
+})
